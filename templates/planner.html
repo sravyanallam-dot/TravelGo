@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Budget Planner | TravelGo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7ff;color:#18233b}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 3px 18px #18234a12}
+.logo{font-size:25px;font-weight:900;color:#6654e8;text-decoration:none}.logo span{color:#ff6b9b}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#46516a;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{padding:65px 7%;color:white;background:linear-gradient(110deg,#312b80e8,#7b45c7cc,#f36b9acc)}
+.hero h1{font-size:clamp(34px,5vw,58px);max-width:760px;margin:0 0 14px}.hero p{font-size:17px;max-width:650px;line-height:1.6}
+main{max-width:1180px;margin:auto;padding:34px 5% 65px}.section{margin:25px 0}.section h2{font-size:28px;margin-bottom:8px}.muted{color:#66738a;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:white;border:1px solid #e8eaf2;border-radius:17px;padding:20px;box-shadow:0 8px 25px #18234a0b}
+.card h3{margin:0 0 9px}.card p{color:#66738a;line-height:1.55}
+.btn{display:inline-block;background:#6654e8;color:white;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:bold;margin:5px 5px 0 0}
+.btn.alt{background:#fff0f5;color:#ad386b}.panel{background:#fff;border-radius:20px;padding:24px;border:1px solid #e8eaf2}
+label{display:block;font-weight:bold;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #dfe3ee;border-radius:10px;font:inherit;background:#fff}
+form{max-width:620px}.notice{background:#e8fff5;padding:16px;border-radius:12px;color:#17684e;line-height:1.5}
+footer{text-align:center;padding:25px;color:#66738a;font-size:13px}
+@media(max-width:600px){header{padding:15px 5%}.hero{padding:45px 6%}nav{gap:11px}nav a{font-size:12px}.panel{padding:17px}}
+</style>
+</head>
+<body><header><a class="logo" href="home.html">Travel<span>Go</span> ✈</a>
+<nav><a href="home.html">Home</a><a href="destinations.html">Destinations</a><a href="booking.html">Bookings</a><a href="planner.html">Budget Planner</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
+<section class="hero"><h1>Trip budget planner</h1><p>Use this simple planning worksheet to estimate your travel expenses.</p></section>
+<main><div class="panel"><h2>Estimate your budget</h2><p class="muted">Enter trip details to calculate the estimated cost automatically.</p>
+<form action="/planner.html" method="post">
+<label>Destination</label><input name="destination" type="text" required placeholder="Example: Kerala" value="{{ request.form.get('destination', '') }}">
+<label>Number of days</label><input name="days" type="number" min="1" required placeholder="3" value="{{ request.form.get('days', '') }}">
+<label>Number of travellers</label><input name="travellers" type="number" min="1" required placeholder="2" value="{{ request.form.get('travellers', '') }}">
+<label>Estimated stay cost (₹)</label><input name="stay" type="number" min="0" placeholder="5000" value="{{ request.form.get('stay', '') }}">
+<label>Estimated food cost (₹)</label><input name="food" type="number" min="0" placeholder="3000" value="{{ request.form.get('food', '') }}">
+<label>Estimated transport cost (₹)</label><input name="transport" type="number" min="0" placeholder="4000" value="{{ request.form.get('transport', '') }}">
+<label>Other expenses (₹)</label><input name="other" type="number" min="0" placeholder="1000" value="{{ request.form.get('other', '') }}">
+<button class="btn" type="submit">Calculate budget</button>
+</form>
+{% if budget_error %}<p class="notice" style="background:#fff0f5;color:#ad386b">{{ budget_error }}</p>{% endif %}
+{% if budget %}<p class="notice"><strong>Estimated total: ₹{{ "%.2f"|format(budget.total) }}</strong><br>Per traveller: ₹{{ "%.2f"|format(budget.per_traveller) }} • Per day: ₹{{ "%.2f"|format(budget.per_day) }}</p>{% endif %}
+</div></main><footer>TravelGo • Explore confidently, plan smartly.</footer></body></html>
